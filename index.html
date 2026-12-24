@@ -1,680 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>BAFAW — Milwaukee Somali Bantu Community</title>
-  <meta name="description" content="BAFAW — Milwaukee Somali Bantu Community nonprofit providing human rights advocacy and community services including resettlement, youth sports, family support, and community programs." />
-  <meta name="theme-color" content="#0b1220" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='54' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23070A12'%3EB%3C/text%3E%3C/svg%3E" />
-  <meta property="og:title" content="BAFAW — Milwaukee Somali Bantu Community" />
-  <meta property="og:description" content="Human rights advocacy and community services for Somali Bantu families in Milwaukee: resettlement support, youth sports, family services, and community programs." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://bafaw.org/" />
-  <style>
-    :root{
-      --bg0:#070A12;
-      --bg1:#0b1220;
-      --text:#ECF2FF;
-      --muted:rgba(236,242,255,.74);
-
-      --a1:#60A5FA; /* blue */
-      --a2:#34D399; /* green */
-      --a3:#A78BFA; /* purple */
-      --a4:#22D3EE; /* cyan */
-      --a5:#FB7185; /* rose */
-
-      --stroke:rgba(255,255,255,.14);
-      --glass:rgba(255,255,255,.08);
-      --glass2:rgba(255,255,255,.06);
-
-      --shadow:0 20px 70px rgba(0,0,0,.45);
-      --shadow2:0 12px 36px rgba(0,0,0,.28);
-
-      --r:22px;
-      --r2:16px;
-      --max:1160px;
-      --pad:clamp(16px,3.2vw,28px);
-
-      --font:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,
-              "Apple Color Emoji","Segoe UI Emoji";
-    }
-
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:var(--font);
-      color:var(--text);
-      background:
-        radial-gradient(1100px 800px at 12% 10%, rgba(96,165,250,.28), transparent 55%),
-        radial-gradient(900px 700px at 92% 18%, rgba(52,211,153,.22), transparent 55%),
-        radial-gradient(900px 700px at 25% 92%, rgba(167,139,250,.18), transparent 55%),
-        radial-gradient(800px 650px at 86% 88%, rgba(34,211,238,.16), transparent 55%),
-        radial-gradient(720px 560px at 52% 22%, rgba(251,113,133,.14), transparent 55%),
-        linear-gradient(180deg,var(--bg0),var(--bg1));
-      overflow-x:hidden;
-    }
-    body::before{
-      content:"";
-      position:fixed; inset:0;
-      pointer-events:none;
-      background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.10) 1px, transparent 1px);
-      background-size:28px 28px;
-      opacity:.10;
-      mask-image: radial-gradient(900px 520px at 22% 8%, #000 45%, transparent 72%);
-    }
-
-    a{color:inherit;text-decoration:none}
-    .container{
-      width:min(var(--max), calc(100% - (var(--pad)*2)));
-      margin:0 auto;
-    }
-
-    .top-strip{
-      height:6px;
-      background:linear-gradient(90deg,var(--a1),var(--a4),var(--a2),var(--a3),var(--a5));
-      box-shadow:0 10px 35px rgba(96,165,250,.18);
-      opacity:.95;
-    }
-
-    header{
-      position:sticky;
-      top:0;
-      z-index:50;
-      backdrop-filter:blur(12px);
-      background:rgba(7,10,18,.62);
-      border-bottom:1px solid rgba(255,255,255,.10);
-    }
-    .header-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      padding:14px 0;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:240px;
-    }
-    .mark{
-      width:46px;height:46px;
-      border-radius:16px;
-      display:grid;
-      place-items:center;
-      border:1px solid rgba(255,255,255,.18);
-      background:
-        radial-gradient(12px 12px at 30% 25%, rgba(255,255,255,.55), transparent 60%),
-        linear-gradient(135deg, rgba(96,165,250,.95), rgba(34,211,238,.85), rgba(52,211,153,.75));
-      box-shadow:0 18px 40px rgba(96,165,250,.20);
-      overflow:hidden;
-    }
-    .mark span{
-      font-weight:1000;
-      letter-spacing:.08em;
-      font-size:13px;
-      color:rgba(7,10,18,.92);
-      text-transform:uppercase;
-    }
-    .brand-text{display:flex;flex-direction:column;line-height:1.1}
-    .brand-text b{font-size:14.5px;letter-spacing:-.2px}
-    .brand-text small{margin-top:4px;font-size:12.5px;color:var(--muted)}
-
-    nav.desktop{
-      display:none;
-      gap:10px;
-      align-items:center;
-      justify-content:flex-end;
-      flex-wrap:wrap;
-    }
-    nav.desktop a{
-      padding:10px 12px;
-      border-radius:999px;
-      border:1px solid var(--stroke);
-      background:var(--glass2);
-      color:rgba(236,242,255,.86);
-      font-weight:900;
-      font-size:13px;
-      transition:.15s ease;
-    }
-    nav.desktop a:hover{
-      transform:translateY(-1px);
-      border-color:rgba(96,165,250,.38);
-      background:rgba(96,165,250,.12);
-    }
-    .nav-cta{
-      border:none !important;
-      color:rgba(7,10,18,.92) !important;
-      background:linear-gradient(135deg, rgba(96,165,250,.95), rgba(52,211,153,.80)) !important;
-      box-shadow:0 18px 40px rgba(96,165,250,.16);
-    }
-
-    .menu-btn{
-      width:44px;height:44px;
-      border-radius:14px;
-      border:1px solid var(--stroke);
-      background:var(--glass2);
-      display:grid;
-      place-items:center;
-      cursor:pointer;
-      transition:.15s ease;
-    }
-    .menu-btn:hover{transform:translateY(-1px)}
-    .menu-btn svg{opacity:.92}
-
-    .backdrop{
-      position:fixed; inset:0;
-      background:rgba(0,0,0,.55);
-      opacity:0;
-      pointer-events:none;
-      transition:.2s ease;
-      z-index:60;
-    }
-    .drawer{
-      position:fixed;
-      top:0; right:0;
-      height:100%;
-      width:min(360px, 88vw);
-      background:rgba(11,18,32,.92);
-      border-left:1px solid rgba(255,255,255,.12);
-      transform:translateX(110%);
-      transition:.22s ease;
-      z-index:70;
-      box-shadow:-20px 0 70px rgba(0,0,0,.45);
-      backdrop-filter:blur(12px);
-      display:flex;
-      flex-direction:column;
-      padding:16px;
-    }
-    .drawer.open{transform:translateX(0)}
-    .backdrop.open{opacity:1;pointer-events:auto}
-    .drawer-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding-bottom:12px;
-      border-bottom:1px solid rgba(255,255,255,.10);
-    }
-    .drawer-nav{
-      display:grid;
-      gap:10px;
-      padding:14px 0;
-    }
-    .drawer-nav a{
-      padding:12px 12px;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.06);
-      font-weight:950;
-      color:rgba(236,242,255,.90);
-    }
-    .drawer-nav a.cta{
-      border:none;
-      color:rgba(7,10,18,.92);
-      background:linear-gradient(135deg, rgba(96,165,250,.95), rgba(52,211,153,.80));
-      box-shadow:0 18px 40px rgba(96,165,250,.15);
-    }
-    .drawer-note{
-      margin-top:auto;
-      color:rgba(236,242,255,.62);
-      font-size:12.5px;
-      border-top:1px solid rgba(255,255,255,.10);
-      padding-top:12px;
-      line-height:1.5;
-    }
-
-    .hero{padding:30px 0 18px}
-    .hero-card{
-      border:1px solid rgba(255,255,255,.12);
-      background:
-        radial-gradient(900px 450px at 15% 20%, rgba(96,165,250,.20), transparent 55%),
-        radial-gradient(700px 380px at 90% 25%, rgba(52,211,153,.14), transparent 55%),
-        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
-      border-radius:calc(var(--r) + 6px);
-      padding:clamp(18px,3vw,36px);
-      box-shadow:var(--shadow);
-    }
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:18px;
-      align-items:start;
-    }
-    .badge{
-      display:inline-flex;
-      gap:10px;
-      align-items:center;
-      padding:8px 12px;
-      border-radius:999px;
-      border:1px solid var(--stroke);
-      background:var(--glass2);
-      color:rgba(236,242,255,.86);
-      font-weight:900;
-      font-size:12.5px;
-    }
-    .dot{
-      width:9px;height:9px;border-radius:999px;
-      background:linear-gradient(135deg,var(--a1),var(--a2));
-      box-shadow:0 0 0 6px rgba(96,165,250,.14);
-    }
-    h1{
-      margin:14px 0 10px;
-      font-size:clamp(28px,3.6vw,44px);
-      letter-spacing:-.7px;
-      line-height:1.08;
-    }
-    .lead{
-      margin:0 0 14px;
-      color:rgba(236,242,255,.76);
-      font-size:16px;
-      line-height:1.65;
-      max-width:64ch;
-    }
-    .cta-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:16px;
-    }
-    .btn{
-      border:none;
-      cursor:pointer;
-      padding:12px 16px;
-      border-radius:16px;
-      font-weight:1000;
-      letter-spacing:.1px;
-      display:inline-flex;
-      gap:10px;
-      align-items:center;
-      justify-content:center;
-      transition:.15s ease;
-      user-select:none;
-      text-decoration:none;
-    }
-    .btn-primary{
-      color:rgba(7,10,18,.92);
-      background:linear-gradient(135deg, rgba(96,165,250,.95), rgba(34,211,238,.85), rgba(52,211,153,.75));
-      box-shadow:0 18px 42px rgba(96,165,250,.18);
-    }
-    .btn-ghost{
-      color:rgba(236,242,255,.90);
-      background:var(--glass2);
-      border:1px solid var(--stroke);
-    }
-
-    section{padding:56px 0;scroll-margin-top:84px}
-    .section-head{
-      display:flex;
-      align-items:flex-end;
-      justify-content:space-between;
-      gap:14px;
-      margin-bottom:16px;
-      flex-wrap:wrap;
-    }
-    .section-head h2{
-      margin:0;
-      font-size:26px;
-      letter-spacing:-.4px;
-    }
-    .section-head p{
-      margin:0;
-      color:var(--muted);
-      max-width:80ch;
-      line-height:1.65;
-      font-size:14.5px;
-    }
-
-    .panel{
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.06);
-      border-radius:var(--r);
-      padding:18px;
-      box-shadow:var(--shadow2);
-    }
-    .grid3{
-      display:grid;
-      grid-template-columns:repeat(3, minmax(0,1fr));
-      gap:12px;
-      margin-top:14px;
-    }
-    .card{
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.06);
-      border-radius:var(--r2);
-      padding:16px;
-    }
-    .card{transition:.15s ease}
-    .card:hover{transform:translateY(-2px);border-color:rgba(96,165,250,.35)}
-    .card h4{margin:0 0 6px;font-size:15px}
-    input:focus,textarea:focus{border-color:rgba(96,165,250,.55);box-shadow:0 0 0 3px rgba(96,165,250,.18)}
-    .card p{margin:0;color:rgba(236,242,255,.74);font-size:13.8px;line-height:1.6}
-
-    .board{
-      display:grid;
-      grid-template-columns:repeat(5, minmax(0,1fr));
-      gap:12px;
-      margin-top:14px;
-    }
-    .board-card{
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.06);
-      border-radius:18px;
-      padding:14px;
-    }
-    .role{
-      font-size:11px;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:rgba(236,242,255,.62);
-      font-weight:1000;
-    }
-    .name{margin-top:8px;font-weight:1000;font-size:14px}
-
-    .contact-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-      margin-top:14px;
-    }
-    label{display:grid;gap:6px;margin-bottom:10px;font-weight:900;font-size:13px}
-    input,textarea{
-      width:100%;
-      padding:12px 12px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(7,10,18,.30);
-      color:var(--text);
-      outline:none;
-      font:inherit;
-    }
-    textarea{min-height:120px;resize:vertical}
-    .hint{color:rgba(236,242,255,.60);font-size:12.5px;line-height:1.5;margin-top:10px}
-
-    footer{
-      padding:26px 0;
-      border-top:1px solid rgba(255,255,255,.10);
-      background:rgba(7,10,18,.45);
-      backdrop-filter:blur(10px);
-    }
-    .footer-inner{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-    }
-
-    @media (min-width:980px){
-      nav.desktop{display:flex}
-      .menu-btn{display:none}
-    }
-    @media (max-width:979px){
-      .hero-grid{grid-template-columns:1fr}
-      .grid3{grid-template-columns:1fr}
-      .board{grid-template-columns:1fr 1fr}
-      .contact-grid{grid-template-columns:1fr}
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BAFAW — Milwaukee Somali Bantu Community</title>
+<meta name="description" content="BAFAW — Milwaukee Somali Bantu Community nonprofit providing human rights advocacy and community services including resettlement, youth sports, family support, and community programs." />
+<meta name="theme-color" content="#0b5cad" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234189de'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white'%3E★%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="BAFAW — Milwaukee Somali Bantu Community" />
+<meta property="og:description" content="Human rights advocacy and community services for Somali Bantu families in Milwaukee: resettlement support, youth sports, family services, and community programs." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bafaw.org/" />
+<style>
+:root{
+  --blue:#4189de; --blue-dark:#0b5cad; --blue-deep:#073a6b;
+  --green:#1d7a3a; --green-light:#e7f5ec;
+  --ink:#10233a; --muted:#4c6076; --line:#dbe7f4; --bg:#f4f9ff; --white:#fff;
+  --r:20px; --max:1160px; --pad:clamp(16px,3.2vw,28px);
+  --shadow:0 18px 50px rgba(11,92,173,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--max),calc(100% - var(--pad)*2));margin:0 auto}
+.flag-strip{height:8px;background:linear-gradient(90deg,var(--blue) 0 55%,#fff 55% 72%,var(--green) 72%)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:50px;height:50px;border-radius:15px;background:linear-gradient(160deg,var(--blue),var(--blue-dark));display:grid;place-items:center;color:#fff;font-size:26px;box-shadow:0 12px 28px rgba(65,137,222,.4)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:15px;color:var(--blue-deep)}
+.brand-text small{font-size:12.5px;color:var(--muted);margin-top:3px}
+nav.desktop{display:none;gap:8px;align-items:center}
+nav.desktop a{padding:10px 14px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--blue-deep)}
+nav.desktop a:hover{background:#e3effc}
+.nav-cta{background:var(--green)!important;color:#fff!important}
+.menu-btn{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--blue-deep)}
+.backdrop{position:fixed;inset:0;background:rgba(7,58,107,.45);opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(340px,88vw);background:#fff;transform:translateX(110%);transition:.22s;z-index:70;box-shadow:-20px 0 60px rgba(7,58,107,.25);display:flex;flex-direction:column;padding:16px}
+.drawer.open{transform:translateX(0)} .backdrop.open{opacity:1;pointer-events:auto}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.drawer-nav{display:grid;gap:10px;padding:14px 0}
+.drawer-nav a{padding:13px;border-radius:15px;background:#eef5fd;font-weight:900;color:var(--blue-deep)}
+.drawer-nav a.cta{background:var(--green);color:#fff}
+.drawer-note{margin-top:auto;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px;line-height:1.6}
+.hero{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--blue) 0%,var(--blue-dark) 62%,var(--blue-deep) 100%);color:#fff;padding:56px 0 64px}
+.hero .star{position:absolute;right:-30px;top:-40px;font-size:340px;line-height:1;color:rgba(255,255,255,.14);pointer-events:none}
+.hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:26px;background:var(--bg);clip-path:ellipse(75% 100% at 50% 115%)}
+.badge{display:inline-flex;gap:9px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:800;font-size:13px}
+h1{margin:18px 0 12px;font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-.6px;max-width:17ch}
+.lead{margin:0;color:rgba(255,255,255,.88);font-size:17px;line-height:1.65;max-width:60ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:13px 20px;border-radius:999px;font-weight:900;display:inline-flex;align-items:center;gap:8px;transition:.15s;border:none;cursor:pointer;font:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 14px 32px rgba(29,122,58,.4)}
+.btn-white{background:#fff;color:var(--blue-dark)}
+.btn-outline{background:#fff;color:var(--blue-dark);border:2px solid var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.pills span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:13px;font-weight:700}
+section{padding:56px 0;scroll-margin-top:84px}
+.section-head{margin-bottom:20px}
+.eyebrow{color:var(--green);font-weight:1000;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.section-head h2{margin:6px 0 8px;font-size:29px;letter-spacing:-.4px;color:var(--blue-deep)}
+.section-head p{margin:0;color:var(--muted);line-height:1.65;max-width:78ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 8px 26px rgba(11,92,173,.07);transition:.15s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#bcd7f2}
+.card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#e3effc;margin-bottom:12px}
+.card.green .icon{background:var(--green-light)}
+.card h4{margin:0 0 7px;font-size:16px;color:var(--blue-deep)}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.band{background:linear-gradient(120deg,var(--green),#14632e);color:#fff;border-radius:26px;padding:34px;box-shadow:0 20px 50px rgba(29,122,58,.3)}
+.band h2{margin:0 0 8px;font-size:26px}
+.band p{margin:0;color:rgba(255,255,255,.88);line-height:1.65;max-width:70ch}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.board-card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(11,92,173,.07)}
+.board-card:nth-child(even){border-top-color:var(--green)}
+.role{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:1000}
+.name{margin-top:7px;font-weight:1000;font-size:16.5px;color:var(--blue-deep)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 8px 26px rgba(11,92,173,.07)}
+.info p{margin:0;color:var(--muted);line-height:1.9}
+.info b{color:var(--blue-deep)}
+.info a{color:var(--blue-dark);font-weight:800}
+label{display:grid;gap:6px;margin-bottom:12px;font-weight:900;font-size:13px;color:var(--blue-deep)}
+input,textarea{width:100%;padding:12px;border-radius:13px;border:1.5px solid var(--line);background:#fbfdff;color:var(--ink);outline:none;font:inherit}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(65,137,222,.18)}
+textarea{min-height:118px;resize:vertical}
+.hint{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:10px}
+footer{background:var(--blue-deep);color:#fff;padding:34px 0 26px}
+.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+footer .small{color:rgba(255,255,255,.72);font-size:13px;margin-top:5px;line-height:1.6}
+.copyright{border-top:1px solid rgba(255,255,255,.18);margin-top:20px;padding-top:16px;color:rgba(255,255,255,.65);font-size:13px}
+@media(min-width:980px){nav.desktop{display:flex}.menu-btn{display:none}}
+@media(max-width:979px){.grid3{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.hero{padding:40px 0 52px}}
+@media(max-width:520px){.board{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
-  <div class="top-strip"></div>
-
-  <header>
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="BAFAW Home">
-        <div class="mark" aria-hidden="true"><span>BAFAW</span></div>
-        <div class="brand-text">
-          <b>BAFAW Milwaukee Somali Bantu Community</b>
-          <small>Nonprofit • Milwaukee, Wisconsin</small>
-        </div>
-      </a>
-
-      <nav class="desktop" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#programs">Programs</a>
-        <a href="#board">Board</a>
-        <a href="#involved">Get Involved</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
-
-      <button class="menu-btn" id="openMenu" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
-  <aside class="drawer" id="drawer" aria-label="Mobile navigation">
-    <div class="drawer-top">
-      <div class="brand" style="min-width:unset">
-        <div class="mark" aria-hidden="true" style="width:42px;height:42px;border-radius:14px">
-          <span style="font-size:13px">BAFAW</span>
-        </div>
-        <div class="brand-text">
-          <b style="font-size:14px">BAFAW</b>
-          <small>Milwaukee Somali Bantu Community</small>
-        </div>
-      </div>
-      <button class="menu-btn" id="closeMenu" aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-
-    <nav class="drawer-nav" aria-label="Mobile navigation links" style="display:grid;gap:10px;padding:14px 0;">
-      <a href="#about" class="close-on-click" style="padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);font-weight:950;">About</a>
-      <a href="#programs" class="close-on-click" style="padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);font-weight:950;">Programs</a>
-      <a href="#board" class="close-on-click" style="padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);font-weight:950;">Board</a>
-      <a href="#involved" class="close-on-click" style="padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);font-weight:950;">Get Involved</a>
-      <a href="#contact" class="close-on-click" style="padding:12px;border-radius:16px;border:none;background:linear-gradient(135deg, rgba(96,165,250,.95), rgba(52,211,153,.80));color:rgba(7,10,18,.92);font-weight:1000;">Contact</a>
+<div class="flag-strip"></div>
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="BAFAW Home">
+      <div class="mark" aria-hidden="true">★</div>
+      <div class="brand-text"><b>BAFAW Milwaukee Somali Bantu Community</b><small>Nonprofit • Milwaukee, Wisconsin</small></div>
+    </a>
+    <nav class="desktop" aria-label="Primary navigation">
+      <a href="#about">About</a><a href="#programs">Programs</a><a href="#board">Board</a><a href="#involved">Get Involved</a>
+      <a href="#contact" class="nav-cta">Contact</a>
     </nav>
+    <button class="menu-btn" id="openMenu" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile navigation">
+  <div class="drawer-top">
+    <div class="brand"><div class="mark" style="width:42px;height:42px;font-size:21px">★</div>
+    <div class="brand-text"><b>BAFAW</b><small>Milwaukee Somali Bantu Community</small></div></div>
+    <button class="menu-btn" id="closeMenu" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#about" class="close-on-click">About</a>
+    <a href="#programs" class="close-on-click">Programs</a>
+    <a href="#board" class="close-on-click">Board</a>
+    <a href="#involved" class="close-on-click">Get Involved</a>
+    <a href="#contact" class="close-on-click cta">Contact</a>
+  </nav>
+  <div class="drawer-note">Nonprofit • Milwaukee, Wisconsin<br/><a href="tel:4142045297" style="font-weight:900;color:var(--blue-dark)">414-204-5297</a></div>
+</aside>
 
-    <div class="drawer-note">
-      Nonprofit • Milwaukee, Wisconsin<br/>
-      <a href="tel:4142045297">414-204-5297</a>
+<main id="top" class="hero">
+  <div class="star" aria-hidden="true">★</div>
+  <div class="container">
+    <span class="badge">★ Serving the Somali Bantu community in Milwaukee</span>
+    <h1>Human rights advocacy and community services that strengthen families.</h1>
+    <p class="lead">BAFAW provides trusted support for families and youth — resettlement navigation, referrals, sports programs, family &amp; children services, and community-led advocacy that protects rights and promotes fair access.</p>
+    <div class="cta-row">
+      <a class="btn btn-green" href="#contact">Get Support</a>
+      <a class="btn btn-white" href="#programs">View Programs</a>
     </div>
-  </aside>
+    <div class="pills">
+      <span>Human Rights Advocacy</span><span>Resettlement Support</span><span>Community Services</span>
+      <span>Youth Sports</span><span>Family &amp; Children Services</span><span>Workshops &amp; Outreach</span>
+    </div>
+  </div>
+  <div class="wave"></div>
+</main>
 
-  <main id="top" class="hero">
-    <div class="container">
-      <div class="hero-card">
-        <div class="hero-grid">
-          <div>
-            <div class="badge"><span class="dot"></span> Serving the Somali Bantu community in Milwaukee</div>
-            <h1>Human rights advocacy and community services that strengthen families.</h1>
-            <p class="lead">
-              BAFAW provides trusted support for families and youth—resettlement navigation, referrals, sports programs,
-              family &amp; children services, and community-led advocacy that protects rights and promotes fair access.
-            </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#contact">Get Support</a>
-              <a class="btn btn-ghost" href="#programs">View Programs</a>
-            </div>
-          </div>
+<section id="about">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">★ About BAFAW</div>
+      <h2>Community-led, family-focused</h2>
+      <p>BAFAW is a Milwaukee-based nonprofit organization dedicated to supporting the Somali Bantu community through advocacy, services, and community-led initiatives.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="icon">🎯</div><h4>Mission</h4><p>To empower Somali Bantu families through advocacy, services, and programs that build opportunity and wellbeing.</p></div>
+      <div class="card green"><div class="icon">🌟</div><h4>Vision</h4><p>A safe, thriving, respected community where families have access to support and a strong voice.</p></div>
+      <div class="card"><div class="icon">🤝</div><h4>Values</h4><p>Service, unity, integrity, transparency, and accountability in everything we do.</p></div>
+    </div>
+  </div>
+</section>
 
-          <aside class="panel" aria-label="What we do">
-            <h3 style="margin:2px 0 12px;font-size:16px;">What we do</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div class="card">Human Rights Advocacy</div>
-              <div class="card">Resettlement Support</div>
-              <div class="card">Community Services</div>
-              <div class="card">Youth Sports</div>
-              <div class="card">Family &amp; Children Services</div>
-              <div class="card">Workshops &amp; Outreach</div>
-            </div>
-          </aside>
-        </div>
+<section id="programs" style="padding-top:8px">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">★ Programs &amp; Services</div>
+      <h2>How we help</h2>
+      <p>We provide support across multiple areas. If you need help, contact us and we will guide you to the right service.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="icon">⚖️</div><h4>Human Rights Advocacy</h4><p>Support, referrals, and community education to protect civil rights and promote fair access.</p></div>
+      <div class="card green"><div class="icon">🏠</div><h4>Resettlement Support</h4><p>Guidance, local navigation, and connecting families to schools, housing resources, and community services.</p></div>
+      <div class="card"><div class="icon">🧭</div><h4>Community Services</h4><p>Forms help, referrals, case support, and connecting families to trusted local providers.</p></div>
+      <div class="card green"><div class="icon">⚽</div><h4>Youth Sports</h4><p>Sports programs and mentorship promoting health, leadership, teamwork, and confidence.</p></div>
+      <div class="card"><div class="icon">👨‍👩‍👧</div><h4>Family &amp; Children Services</h4><p>Support and referrals for families, children, and youth wellbeing.</p></div>
+      <div class="card green"><div class="icon">📣</div><h4>Community Engagement</h4><p>Outreach, workshops, partnerships, and community-led initiatives that strengthen community voice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="board" style="padding-top:8px">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">★ Board &amp; Leadership</div>
+      <h2>Our leadership team</h2>
+      <p>Our leadership team serves the community with transparency, service, and accountability.</p></div>
+    <div class="board" role="list">
+      <div class="board-card" role="listitem"><div class="role">President</div><div class="name">Mohamed Sidi</div></div>
+      <div class="board-card" role="listitem"><div class="role">Vice President</div><div class="name">Sheikh Abdishakur Ali</div></div>
+      <div class="board-card" role="listitem"><div class="role">Secretary</div><div class="name">Abdinasser Omar</div></div>
+      <div class="board-card" role="listitem"><div class="role">Assistant Executive Director</div><div class="name">Nuurto Jeylani</div></div>
+      <div class="board-card" role="listitem"><div class="role">Treasury</div><div class="name">Mohamed Omar</div></div>
+      <div class="board-card" role="listitem"><div class="role">Family &amp; Children Coordinator</div><div class="name">Fatuma Sharif</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="involved" style="padding-top:8px">
+  <div class="container">
+    <div class="band">
+      <h2>★ Get Involved</h2>
+      <p>BAFAW is community-led. Volunteer with youth sports, workshops, and outreach; partner with us as a school, agency, or faith group; or support our work so advocacy, family services, and youth programs keep growing.</p>
+      <div class="cta-row">
+        <a class="btn btn-white" href="#contact">Contact BAFAW</a>
+        <a class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.5)" href="tel:4142045297">Call 414-204-5297</a>
       </div>
     </div>
-  </main>
+  </div>
+</section>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-head">
-        <h2>About BAFAW</h2>
-        <p>BAFAW is a Milwaukee-based nonprofit organization dedicated to supporting the Somali Bantu community through advocacy, services, and community-led initiatives.</p>
-      </div>
-      <div class="grid3">
-        <div class="card"><h4>Mission</h4><p>To empower Somali Bantu families through advocacy, services, and programs that build opportunity and wellbeing.</p></div>
-        <div class="card"><h4>Vision</h4><p>A safe, thriving, respected community where families have access to support and a strong voice.</p></div>
-        <div class="card"><h4>Values</h4><p>Service, unity, integrity, transparency, and accountability in everything we do.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="programs">
-    <div class="container">
-      <div class="section-head">
-        <h2>Programs &amp; Services</h2>
-        <p>We provide support across multiple areas. If you need help, contact us and we will guide you to the right service.</p>
+<section id="contact" style="padding-top:8px">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">★ Contact</div>
+      <h2>Talk to us</h2>
+      <p>Tell us what you need help with. We will respond as soon as possible.</p></div>
+    <div class="contact-grid">
+      <div class="panel info">
+        <h4 style="margin:0 0 10px;color:var(--blue-deep)">Organization Info</h4>
+        <p><b>Location:</b> Milwaukee, Wisconsin<br/>
+        <b>Phone:</b> <a href="tel:4142045297">414-204-5297</a><br/>
+        <b>Email:</b> <a href="mailto:Abdinasser144@hotmail.com">Abdinasser144@hotmail.com</a></p>
+        <div class="hint">Call or email us — we will guide you to the right service.</div>
       </div>
       <div class="panel">
-        <div class="grid3">
-          <div class="card"><h4>Human Rights Advocacy</h4><p>Support, referrals, and community education to protect civil rights and promote fair access.</p></div>
-          <div class="card"><h4>Resettlement Support</h4><p>Guidance, local navigation, and connecting families to schools, housing resources, and community services.</p></div>
-          <div class="card"><h4>Community Services</h4><p>Forms help, referrals, case support, and connecting families to trusted local providers.</p></div>
-          <div class="card"><h4>Youth Sports</h4><p>Sports programs and mentorship promoting health, leadership, teamwork, and confidence.</p></div>
-          <div class="card"><h4>Family &amp; Children Services</h4><p>Support and referrals for families, children, and youth wellbeing.</p></div>
-          <div class="card"><h4>Community Engagement</h4><p>Outreach, workshops, partnerships, and community-led initiatives that strengthen community voice.</p></div>
-        </div>
+        <form id="contactForm">
+          <label>Name<input name="name" placeholder="Your name" required /></label>
+          <label>Email<input name="email" type="email" placeholder="you@email.com" required /></label>
+          <label>Message<textarea name="message" placeholder="How can we help?" required></textarea></label>
+          <button class="btn btn-green" type="submit" style="width:100%;justify-content:center">Send Message</button>
+          <div class="hint">Sending opens your email app with the message ready to send to BAFAW.</div>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="board">
-    <div class="container">
-      <div class="section-head">
-        <h2>Board &amp; Leadership</h2>
-        <p>Our leadership team serves the community with transparency, service, and accountability.</p>
-      </div>
-      <div class="board" role="list">
-        <div class="board-card" role="listitem"><div class="role">President</div><div class="name">Mohamed Sidi</div></div>
-        <div class="board-card" role="listitem"><div class="role">Vice President</div><div class="name">Sheikh Abdishakur Ali</div></div>
-        <div class="board-card" role="listitem"><div class="role">Secretary</div><div class="name">Abdinasser Omar</div></div>
-        <div class="board-card" role="listitem"><div class="role">Assistant Executive Director</div><div class="name">Nuurto Jeylani</div></div>
-        <div class="board-card" role="listitem"><div class="role">Treasury</div><div class="name">Mohamed Omar</div></div>
-        <div class="board-card" role="listitem"><div class="role">Family &amp; Children Coordinator</div><div class="name">Fatuma Sharif</div></div>
-      </div>
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div style="font-weight:1000;font-size:16px">★ BAFAW Milwaukee Somali Bantu Community</div>
+      <div class="small">Nonprofit • Milwaukee, Wisconsin</div>
     </div>
-  </section>
+    <div class="small"><a href="tel:4142045297">414-204-5297</a><br/><a href="mailto:Abdinasser144@hotmail.com">Abdinasser144@hotmail.com</a></div>
+  </div>
+  <div class="container copyright">© <span id="year"></span> BAFAW. All rights reserved.</div>
+</footer>
 
-  <section id="involved">
-    <div class="container">
-      <div class="section-head">
-        <h2>Get Involved</h2>
-        <p>BAFAW is community-led. There are many ways to stand with Somali Bantu families in Milwaukee.</p>
-      </div>
-      <div class="grid3">
-        <div class="card"><h4>Volunteer</h4><p>Help with youth sports, workshops, outreach, and community events. Contact us to find a role that fits your skills.</p></div>
-        <div class="card"><h4>Partner With Us</h4><p>Schools, agencies, faith groups, and local organizations can partner with BAFAW to connect families to trusted services.</p></div>
-        <div class="card"><h4>Support Our Work</h4><p>Your support strengthens advocacy, family services, and youth programs. Reach out and we will share how to give.</p></div>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Contact BAFAW</a>
-        <a class="btn btn-ghost" href="tel:4142045297">Call 414-204-5297</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="section-head">
-        <h2>Contact</h2>
-        <p>Tell us what you need help with. We will respond as soon as possible.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="panel">
-          <div class="card" style="background:rgba(255,255,255,.04)">
-            <h4 style="margin:0 0 8px;">Organization Info</h4>
-            <p style="margin:0;color:rgba(236,242,255,.74);line-height:1.7;">
-              <b style="color:rgba(236,242,255,.92);">Location:</b> Milwaukee, Wisconsin<br/>
-              <b style="color:rgba(236,242,255,.92);">Phone:</b> <a href="tel:4142045297">414-204-5297</a><br/>
-              <b style="color:rgba(236,242,255,.92);">Email:</b> <a href="mailto:Abdinasser144@hotmail.com">Abdinasser144@hotmail.com</a>
-            </p>
-            <div class="hint">Call or email us — we will guide you to the right service.</div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <form id="contactForm">
-            <label>Name
-              <input name="name" placeholder="Your name" required />
-            </label>
-            <label>Email
-              <input name="email" type="email" placeholder="you@email.com" required />
-            </label>
-            <label>Message
-              <textarea name="message" placeholder="How can we help?" required></textarea>
-            </label>
-            <button class="btn btn-primary" type="submit" style="width:100%;">Send Message</button>
-            <div class="hint">Sending opens your email app with the message ready to send to BAFAW.</div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <div style="font-weight:1000;letter-spacing:-.2px;">BAFAW Milwaukee Somali Bantu Community</div>
-        <div class="copyright">Nonprofit • Milwaukee, Wisconsin</div>
-      </div>
-    </div>
-    <div class="container copyright">© <span id="year"></span> BAFAW. All rights reserved.</div>
-  </footer>
-
-  <script>
-    document.getElementById("contactForm").addEventListener("submit", function(e){
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const subject = encodeURIComponent("Message from bafaw.org — " + f.get("name"));
-      const body = encodeURIComponent("Name: " + f.get("name") + "\nEmail: " + f.get("email") + "\n\n" + f.get("message"));
-      window.location.href = "mailto:Abdinasser144@hotmail.com?subject=" + subject + "&body=" + body;
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const openBtn = document.getElementById("openMenu");
-    const closeBtn = document.getElementById("closeMenu");
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("backdrop");
-
-    function openDrawer(){
-      drawer.classList.add("open");
-      backdrop.classList.add("open");
-      openBtn.setAttribute("aria-expanded","true");
-      backdrop.setAttribute("aria-hidden","false");
-      document.body.style.overflow="hidden";
-    }
-    function closeDrawer(){
-      drawer.classList.remove("open");
-      backdrop.classList.remove("open");
-      openBtn.setAttribute("aria-expanded","false");
-      backdrop.setAttribute("aria-hidden","true");
-      document.body.style.overflow="";
-    }
-
-    openBtn.addEventListener("click", openDrawer);
-    closeBtn.addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
-
-    document.querySelectorAll(".close-on-click").forEach(a=>{
-      a.addEventListener("click", closeDrawer);
-    });
-
-    document.addEventListener("keydown",(e)=>{
-      if(e.key==="Escape") closeDrawer();
-    });
-  </script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const subject = encodeURIComponent("Message from bafaw.org — " + f.get("name"));
+  const body = encodeURIComponent("Name: " + f.get("name") + "\nEmail: " + f.get("email") + "\n\n" + f.get("message"));
+  window.location.href = "mailto:Abdinasser144@hotmail.com?subject=" + subject + "&body=" + body;
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+const openBtn=document.getElementById("openMenu"),closeBtn=document.getElementById("closeMenu"),
+drawer=document.getElementById("drawer"),backdrop=document.getElementById("backdrop");
+function openDrawer(){drawer.classList.add("open");backdrop.classList.add("open");openBtn.setAttribute("aria-expanded","true");document.body.style.overflow="hidden"}
+function closeDrawer(){drawer.classList.remove("open");backdrop.classList.remove("open");openBtn.setAttribute("aria-expanded","false");document.body.style.overflow=""}
+openBtn.addEventListener("click",openDrawer);
+closeBtn.addEventListener("click",closeDrawer);
+backdrop.addEventListener("click",closeDrawer);
+document.querySelectorAll(".close-on-click").forEach(a=>a.addEventListener("click",closeDrawer));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+</script>
 </body>
 </html>
